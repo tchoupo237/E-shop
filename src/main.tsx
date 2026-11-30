@@ -9,6 +9,8 @@ import Panier from "./pages/Panier";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import { Toaster } from "react-hot-toast";
 import { CartProvider } from "./context/CartContext";
+import Error404 from "./components/errors/Error404";
+import ComingSoon from "./components/errors/ComingSoon";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -33,6 +35,23 @@ const router = createBrowserRouter([
   {
     path: "/Panier",
     element: <Panier />,
+  },
+  {
+    path: "*",
+    element: <Error404 />,
+  },
+  // page en chantier
+  {
+    path: "/contact",
+    element: <ComingSoon title="Contact" />,
+  },
+  {
+    path: "/profil",
+    element: <ComingSoon title="Mon profil" />,
+  },
+  {
+    path: "/parametres",
+    element: <ComingSoon title="Paramètres" />,
   },
 ]);
 
