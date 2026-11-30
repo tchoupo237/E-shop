@@ -320,9 +320,7 @@ export default function Navbar({ onSearch }: Props) {
                     </div>
                   </div>
 
-                  <span className="font-medium">
-                    {currentUser.firstname} {currentUser.lastname}
-                  </span>
+                  <span className="font-medium">{currentUser.nom}</span>
                 </div>
 
                 <Link
