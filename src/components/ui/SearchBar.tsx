@@ -13,7 +13,7 @@ export default function SearchBar({ onSearch }: Props) {
   }
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 hidden sm:flex">
       <form className="flex w-full" onSubmit={(e) => e.preventDefault()}>
         <input
           type="text"

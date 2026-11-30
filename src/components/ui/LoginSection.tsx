@@ -35,7 +35,6 @@ export default function LoginSection() {
           localStorage.setItem("currentUser", JSON.stringify(user));
           window.dispatchEvent(new Event("auth-change"));
           navigate("/");
-          navigate("/");
           toast.success("Connexion reussi!");
         } else {
           toast.error("Email ou mot de passe incorrecte!");
@@ -194,11 +193,11 @@ export default function LoginSection() {
 
         {/* Colonne droite : Panneau vert doux + illustration */}
         <div className="w-full bg-accent/45 flex items-center justify-center p-6 sm:p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-base-300/60">
-          {/* <img
-            src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80"
+          <img
+            src="../../../public/iPhone-15-Plus-localhost.jpg"
             alt="Sac E-shop, application mobile et colis"
-            className="w-full max-w-md lg:max-w-lg h-auto object-contain rounded-box"
-          /> */}
+            className="w-[50%] max-w-md lg:max-w-lg h-auto object-contain rounded-box"
+          />
         </div>
       </div>
     </section>

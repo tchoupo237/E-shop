@@ -25,9 +25,10 @@ type Categorie = {
 };
 
 type CurrentUser = {
-  firstname: string;
-  lastname: string;
   email: string;
+  id: string;
+  mdp: string;
+  nom: string;
 };
 
 export default function Navbar({ onSearch }: Props) {
@@ -45,30 +46,10 @@ export default function Navbar({ onSearch }: Props) {
 
   // Récupérer l'utilisateur connecté
   useEffect(() => {
-    function getCurrentUser() {
-      const user = localStorage.getItem("currentUser");
-
-      if (user) {
-        try {
-          setCurrentUser(JSON.parse(user));
-        } catch (error) {
-          console.error("Erreur de lecture de l'utilisateur :", error);
-          localStorage.removeItem("currentUser");
-          setCurrentUser(null);
-        }
-      } else {
-        setCurrentUser(null);
-      }
-    }
-
-    getCurrentUser();
-
-    // Actualiser après connexion ou déconnexion
-    window.addEventListener("auth-change", getCurrentUser);
-
-    return () => {
-      window.removeEventListener("auth-change", getCurrentUser);
-    };
+    const utilisateursCourant = JSON.parse(
+      localStorage.getItem("currentUser") || "null",
+    );
+    setCurrentUser(utilisateursCourant);
   }, []);
 
   // Récupérer les catégories
@@ -119,7 +100,7 @@ export default function Navbar({ onSearch }: Props) {
   }
 
   // Première lettre du prénom
-  const initiale = currentUser?.firstname?.charAt(0).toUpperCase();
+  const initiale = currentUser?.nom?.charAt(0).toUpperCase();
 
   return (
     <header className="sticky top-0 z-40 w-full bg-base-100 border-b border-base-300">
@@ -210,9 +191,7 @@ export default function Navbar({ onSearch }: Props) {
                 className="dropdown-content menu bg-base-100 border border-base-300 rounded-box z-50 w-52 p-2 shadow-lg mt-2"
               >
                 <li className="menu-title">
-                  <span>
-                    {currentUser.firstname} {currentUser.lastname}
-                  </span>
+                  <span>{currentUser.nom}</span>
                 </li>
 
                 <li>
